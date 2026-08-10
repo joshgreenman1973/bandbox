@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Bandbox works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e8e4d8'/><rect x='18' y='40' width='14' height='34' rx='4' fill='%23ff4d00'/><rect x='36' y='28' width='14' height='46' rx='4' fill='%230fa98e'/><rect x='54' y='48' width='14' height='26' rx='4' fill='%233f6bff'/><rect x='72' y='34' width='14' height='40' rx='4' fill='%23ffb300'/></svg>">
+</head>
+<body>
+<div class="about-page">
+  <div class="about-card">
+    <h1>BANDBOX</h1>
+    <p class="tagline">four machines · one band</p>
+
+    <h2>What this is</h2>
+    <p>Bandbox is a small music studio that runs entirely in your browser. It was inspired by Google's <a href="https://musiclab.chromeexperiments.com">Chrome Music Lab</a>, which teaches musical ideas through separate single-purpose experiments. Bandbox takes the opposite approach: one screen where a melody machine, a chord machine, a bass machine and a drum machine all share the same clock, the same key and the same tempo — so anything you draw on any grid immediately plays together as one song.</p>
+
+    <h2>Why nothing sounds wrong</h2>
+    <p>The melody grid only contains notes from the key and scale you have picked (the default is a pentatonic scale, where every combination of notes is consonant). The chord machine only offers chords that belong to that key. The bass grid does not contain fixed notes at all — its three rows are the root, fifth and octave of whatever chord is playing at that moment, so the bassline rewrites itself when you change the chords. This is the same idea that makes Chrome Music Lab approachable, carried through every layer.</p>
+
+    <h2>How the sound is made</h2>
+    <p>Every sound is synthesized live with the Web Audio API — there are no recordings or sample files:</p>
+    <ul>
+      <li>Melody: a two-operator FM voice tuned to sound like a marimba, with a short fourth-partial strike.</li>
+      <li>Chords: pairs of detuned sawtooth oscillators through a lowpass filter, in three styles (sustained pad, rhythmic pluck, arpeggio).</li>
+      <li>Bass: a sawtooth with a plucked filter envelope over a sine sub-oscillator.</li>
+      <li>Drums: a pitch-dropping sine for the kick, filtered noise for the snare, hats and clap, and a falling triangle blip for the perc.</li>
+      <li>The mix runs through a compressor, a tempo-synced echo and a small algorithmic reverb whose impulse response is generated on load.</li>
+    </ul>
+
+    <h2>Sharing and saving</h2>
+    <p>The share button encodes your whole song into the link itself — no account, no database. The save button renders two loops of the song offline and downloads a WAV file. Your work in progress is kept in your own browser's local storage.</p>
+
+    <h2>Fine print</h2>
+    <p class="fineprint">Built with AI assistance (Claude). Bandbox stores nothing on any server and sets no cookies. Sound requires a tap first because browsers only start audio after a user gesture. Works on phones, tablets and computers in any modern browser.</p>
+
+    <a class="btn-small back" href="index.html">
+      <svg viewBox="0 0 24 24" width="15" height="15"><path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>back to the machine</span>
+    </a>
+  </div>
+</div>
+</body>
+</html>
